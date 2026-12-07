@@ -12,7 +12,7 @@ React (Vite) front end + FastAPI back end.
 ```bash
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
+# Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
@@ -34,10 +34,6 @@ Open http://localhost:5173. The sidebar shows backend status. Change the URL the
 | `AI_LABELS` | `artificial,ai,fake,generated,ai-generated` | Labels (lowercase, comma-separated) counted as "AI". **Check your model's labels.** |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Allowed front-end origins |
 
-## API
-* `GET /health`
-* `POST /analyze` (multipart `file`) → `{ai_probability, label, model, observations[], all_scores[]}`
-* `POST /report` (multipart `file`) → PDF
 
 ## Known limitations (state these in your write-up)
 * Detector accuracy is that of the chosen model. Such models generalise poorly to unseen generators and to resized/recompressed images.
